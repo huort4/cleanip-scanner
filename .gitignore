@@ -1,0 +1,24 @@
+# scan outputs
+result_*.json
+cleanip_result.json
+*.json
+!package.json
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# secrets — never commit tokens
+.env
+.env.*
+*.pem
+*.key

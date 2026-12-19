@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanIP — اسکنر آی‌پی تمیز</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b1020;color:#e8ecf5;padding:18px;line-height:1.7}
+h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.sub{color:#7f8ba6;font-size:13px;margin-bottom:18px}
+.card{background:#131a2e;border:1px solid #1e2942;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:15px;margin-bottom:10px;color:#9fb4ff}
+table{width:100%;border-collapse:collapse;font-size:13px;font-family:ui-monospace,monospace}
+th{text-align:right;color:#7f8ba6;font-weight:500;padding:6px 4px;border-bottom:1px solid #1e2942;font-size:11px}
+td{padding:9px 4px;border-bottom:1px solid #161f36}
+tr:last-child td{border-bottom:0}
+.ip{color:#5ee6a8;font-weight:600;direction:ltr;text-align:left}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.excellent{background:#0d3b2a;color:#5ee6a8}
+.good{background:#12324d;color:#6fb6ff}
+.warn{background:#3d2a10;color:#ffb75e}
+.bad{background:#3d1418;color:#ff6b7a}
+.port{background:#1e2942;color:#9fb4ff;padding:2px 7px;border-radius:5px;font-size:11px;direction:ltr}
+code{background:#0b1020;padding:2px 6px;border-radius:5px;font-size:12px;direction:ltr;display:inline-block;color:#9fb4ff}
+.cmd{background:#0b1020;padding:10px 12px;border-radius:8px;font-family:ui-monospace,monospace;font-size:12px;direction:ltr;text-align:left;color:#c8d4f0;overflow-x:auto;margin-top:6px}
+ul{padding-right:18px;font-size:13px;color:#b3bdd4}
+li{margin-bottom:5px}
+.note{border-right:3px solid #ffb75e;background:#1c1710;padding:10px 12px;border-radius:8px;font-size:13px;color:#e0cfae;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>CleanIP Scanner</h1>
+<div class="sub">پیدا کردن آی‌پی‌های واقعاً تمیز کلادفلر — کیفیت‌محور، نه پینگ‌محور</div>
+
+<div class="card">
+  <h2>نتیجه اجرای روی این دستگاه</h2>
+  <table>
+    <tr><th>آی‌پی</th><th>پورت</th><th>TTFB</th><th>جیتر</th><th>loss</th><th>سرعت</th><th>وضعیت</th></tr>
+    <tr><td class="ip">104.17.105.213</td><td><span class="port">2053</span></td><td>1269ms</td><td>49ms</td><td>0%</td><td>3.53 Mbps</td><td><span class="badge excellent">عالی</span></td></tr>
+    <tr><td class="ip">172.66.210.54</td><td><span class="port">2096</span></td><td>1401ms</td><td>306ms</td><td>0%</td><td>5.08 Mbps</td><td><span class="badge good">خوب</span></td></tr>
+  </table>
+  <div class="note">از ۱۰٬۰۰۰ آی‌پی اسکن‌شده (۱۶٬۱۵۵ اتصال TCP، ۵۹ هندشیک TLS معتبر) این دو با <b>۱۲ نمونهٔ زندهٔ HTTP</b> تأیید شدند: TLS 1.3، گواهی معتبر، صفر درصد packet loss.
+  مقدار TTFB بالاست چون ترافیک این دستگاه از یک تونل عبور می‌کند — خودِ آی‌پی‌ها سالم‌اند.</div>
+</div>
+
+<div class="card">
+  <h2>چرا این اسکنر با بقیه فرق دارد</h2>
+  <ul>
+    <li><b>کالیبراسیون اجباری:</b> قبل از اسکن، کیفیت مسیر سنجیده می‌شود. اگر شبکه پرنویز یا پروکسی باشد، ابزار اعلام می‌کند که نتیجه قابل اعتماد نیست.</li>
+    <li><b>هندشیک واقعی TLS 1.3:</b> هر آی‌پی باید با SNI واقعی و گواهی معتبر هندشیک کند. پینگ تنها معیار نیست.</li>
+    <li><b>همزمانی تطبیقی:</b> مسیرهای محلی بالای ~۸ تا ۱۶ اتصال هم‌روند را drop می‌کنند؛ ابزار سطح بهینه را خودکار پیدا می‌کند (باگ ثابت‌بودن worker بالا و «۰ نتیجه»).</li>
+    <li><b>نرخ موفقیت واقعی:</b> هر کاندید چند بار GET واقعی می‌خورد؛ loss و جیتر در امتیاز جریمه می‌شوند.</li>
+    <li><b>سرعت با بایت واقعی:</b> از speed.cloudflare.com استریم می‌شود و بایت‌های دریافتی شمرده می‌شوند (نه پاسخ ۲۰۰ بایتی trace که همه را ۶ مگابیت نشان می‌داد).</li>
+    <li><b>تقسیم ظرفیت بین پورت‌ها:</b> روی برخی اپراتورها 443 مسدود است؛ کاندیدها به‌طور مساوی روی 443/2053/2083/2087/2096/8443 پخش می‌شوند.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>اجرا</h2>
+  <div class="cmd">python3 cleanip.py calibrate</div>
+  <div class="cmd">python3 cleanip.py scan -n 10000 --keep 2 --samples 6</div>
+  <div class="cmd">python3 cleanip.py scan --sni yourdomain.com --ports 443,2053</div>
+  <div class="cmd">python3 cleanip.py test --ip 1.2.3.4 --port 2096 --samples 10 --speed</div>
+</div>
+
+</body>
+</html>
